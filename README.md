@@ -1,106 +1,106 @@
 # Kora PC
 
-Конфигуратор сборки ПК на ASP.NET Core MVC: каталог комплектующих, выбор комплектующих по категориям, прогресс сборки, итоговая сумма и админ-панель управления товарами.
+A PC build configurator built with ASP.NET Core MVC: a parts catalog, per-category component selection, build progress, a running total, and an admin panel for managing products.
 
-## Стек
+## Tech stack
 
-- **ASP.NET Core MVC** (`.NET 10`) + Razor
-- **Entity Framework Core 10** + **PostgreSQL** (провайдер Npgsql)
-- **Bootstrap 5.3** — основа интерфейса
-- Хранение фотографий товаров — `bytea` в PostgreSQL
+- **ASP.NET Core MVC** (.NET 10) + Razor
+- **Entity Framework Core 10** + **PostgreSQL** (Npgsql provider)
+- **Bootstrap 5.3** — UI foundation
+- Product photos are stored as `bytea` in PostgreSQL
 
-## Возможности
+## Features
 
-- Лендинг с описанием сервиса
-- Конфигуратор `/builder`: 10 категорий, выбор одного товара в категории, замена и снятие выбора, прогресс «N из 10», общая сумма, сводка выбранных моделей, очистка сборки
-- Админ-панель `/Admin`:
-  - список товаров по категориям
-  - поиск по названию, бренду и описанию
-  - добавление, редактирование и удаление товаров
-  - загрузка фото товара (JPEG/PNG до 2 МБ)
-- Каталог из 10 категорий и 50 товаров заполняется автоматически при первом старте
-- Корзина `/Cart`: добавление товаров с карточек, количество, сумма заказа, удаление позиций и очистка
+- Landing page describing the service
+- Configurator at `/builder`: 10 categories, one product per category, replace/remove selection, "N of 10" progress, total price, summary of selected parts, clear build
+- Admin panel at `/Admin`:
+  - product list grouped by category
+  - search by name, brand and description
+  - create, edit and delete products
+  - product photo upload (JPEG/PNG up to 2 MB)
+- The catalog of 10 categories and 50 products is seeded automatically on first start
+- Cart at `/Cart`: add products from cards, quantity, order total, remove items and clear
 
-## Скриншоты
+## Screenshots
 
-### Лендинг
+### Landing page
 
-![Лендинг Kora PC](docs/screenshots/home.png)
+![Kora PC landing page](docs/screenshots/home.png)
 
-### Конфигуратор
+### Configurator
 
-Выбранные товары подсвечиваются, прогресс и сумма обновляются на лету; слева — список категорий со статусом выбора.
+Selected products are highlighted; progress and total price update live; the category list with selection status is on the left.
 
-![Конфигуратор Kora PC](docs/screenshots/builder.png)
+![Kora PC configurator](docs/screenshots/builder.png)
 
-### Корзина
+### Cart
 
-Список добавленных товаров, количество, итоговая сумма и удаление позиций.
+A list of added products, quantity, final total and item removal.
 
-![Корзина Kora PC](docs/screenshots/cart.png)
+![Kora PC cart](docs/screenshots/cart.png)
 
-### Админ-панель
+### Admin panel
 
-Список товаров по категориям, поиск и действия редактирования и удаления.
+Product list grouped by category, search, and edit/delete actions.
 
-![Админ-панель Kora PC](docs/screenshots/admin.png)
+![Kora PC admin panel](docs/screenshots/admin.png)
 
-### Редактирование товара
+### Product editing
 
-Форма с полями товара, характеристиками и превью текущего фото.
+A form with product fields, specs and a preview of the current photo.
 
-![Редактирование товара Kora PC](docs/screenshots/admin-edit.png)
+![Kora PC product editing](docs/screenshots/admin-edit.png)
 
-## Запуск
+## Running the project
 
-Требования: `.NET SDK 10`, работающий PostgreSQL.
+Requirements: `.NET SDK 10` and a running PostgreSQL instance.
 
-1. Создайте базу и пользователя (пример):
+1. Create the database and user (example):
 
 ```sql
-CREATE ROLE kora LOGIN PASSWORD 'ваш_пароль';
+CREATE ROLE kora LOGIN PASSWORD 'your_password';
 CREATE DATABASE kora_pc OWNER kora;
 ```
 
-2. Строка подключения находится в `src/KoraPc.Web/appsettings.Development.json` (ключ `KoraDb`). Реальный пароль указывайте локально: создайте рядом `appsettings.Development.local.json` (этот файл в `.gitignore`) и переопределите в нём `ConnectionStrings:KoraDb`. Пример ниже задаёт такое же подключение, как в шаблоне.
+2. The connection string lives in `src/KoraPc.Web/appsettings.Development.json` (key `KoraDb`). Put your real password locally: create `appsettings.Development.local.json` next to it (this file is in `.gitignore`) and override `ConnectionStrings:KoraDb` there. The example below sets the same connection as the template.
 
 ```json
 {
   "ConnectionStrings": {
-    "KoraDb": "Host=localhost;Port=5432;Database=kora_pc;Username=kora;Password=ваш_пароль"
+    "KoraDb": "Host=localhost;Port=5432;Database=kora_pc;Username=kora;Password=your_password"
   }
 }
 ```
 
-3. Примените миграцию:
+3. Apply the migration:
 
 ```bash
 dotnet ef database update --project src/KoraPc.Web
 ```
 
-4. Запустите приложение:
+4. Run the application:
 
 ```bash
 dotnet run --project src/KoraPc.Web
 ```
 
-По умолчанию приложение слушает адрес из `Properties/launchSettings.json`. Каталог заполнится сидером из `Data/Seed/Catalog.json` при первом запуске.
+By default the app listens on the address from `Properties/launchSettings.json`. The catalog is seeded from `Data/Seed/Catalog.json` on first start.
 
-## Разделы
+## Routes
 
-| Адрес | Назначение |
+| URL | Purpose |
 |---|---|
-| `/` | Лендинг |
-| `/builder` | Конфигуратор сборки |
-| `/Cart` | Корзина покупателя |
-| `/Admin` | Панель управления каталогом |
+| `/` | Landing page |
+| `/builder` | Build configurator |
+| `/Cart` | Customer cart |
+| `/Admin` | Catalog management panel |
 
-## Структура проекта
+## Project structure
 
-- `src/KoraPc.Web/Models` — доменные модели и модели форм
-- `src/KoraPc.Web/Data` — `DbContext`, repository, JSON-сид
-- `src/KoraPc.Web/Controllers` — MVC-контроллеры
-- `src/KoraPc.Web/Views` — Razor-представления и View Components
-- `docs/MIGRATION-PLAN.md` — план переноса и журнал изменений
+- `src/KoraPc.Web/Models` — domain models and form models
+- `src/KoraPc.Web/Data` — `DbContext`, repository, JSON seed
+- `src/KoraPc.Web/Controllers` — MVC controllers
+- `src/KoraPc.Web/Views` — Razor views and View Components
+- `docs/MIGRATION-PLAN.md` — migration plan and change log
 
-> API и OpenAPI в проекте не используются: интерфейс полностью серверный на MVC + Razor.
+> The project does not use API or OpenAPI: the interface is fully server-side on MVC + Razor.
