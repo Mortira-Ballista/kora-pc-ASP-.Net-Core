@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,32 +12,32 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-lg kora-navbar" aria-label="Основная навигация">
+        <nav class="navbar navbar-expand-lg kora-navbar" aria-label="Main navigation">
             <div class="container">
-                <a class="navbar-brand kora-brand" asp-controller="Home" asp-action="Index" aria-label="Kora PC, главная">
+                <a class="navbar-brand kora-brand" asp-controller="Home" asp-action="Index" aria-label="Kora PC, home">
                     <img class="kora-brand-image" src="~/images/landing/kora-mark.png" alt="" />
                     <span>Kora PC</span>
                 </a>
                 <button class="navbar-toggler kora-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#koraNav"
-                        aria-controls="koraNav" aria-expanded="false" aria-label="Открыть меню">
+                        aria-controls="koraNav" aria-expanded="false" aria-label="Open menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="koraNav">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                         <li class="nav-item">
-                            <a class="nav-link kora-nav-link active" asp-controller="Home" asp-action="Index">Главная</a>
+                            <a class="nav-link kora-nav-link active" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link kora-nav-link" href="/builder">Конфигуратор</a>
+                            <a class="nav-link kora-nav-link" href="/builder">Configurator</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link kora-nav-link" asp-controller="Admin" asp-action="Index">Управление</a>
+                            <a class="nav-link kora-nav-link" asp-controller="Admin" asp-action="Index">Admin</a>
                         </li>
                         <li class="nav-item">
                             @await Component.InvokeAsync("CartSummary")
                         </li>
                         <li class="nav-item ms-lg-2">
-                            <a class="btn kora-nav-button" href="/builder">Начать сборку</a>
+                            <a class="btn kora-nav-button" href="/builder">Start building</a>
                         </li>
                     </ul>
                 </div>
@@ -56,7 +56,7 @@
                     <img class="kora-brand-image" src="~/images/landing/kora-mark.png" alt="" />
                     <span>Kora PC</span>
                 </a>
-                <p class="mb-0 kora-footer-copy">&copy; 2026 Kora PC. Собираем с умом.</p>
+                <p class="mb-0 kora-footer-copy">&copy; 2026 Kora PC. Build smart.</p>
             </div>
         </div>
     </footer>

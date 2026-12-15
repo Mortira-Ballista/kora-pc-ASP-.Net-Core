@@ -7,20 +7,20 @@
 <div class="kora-build-progress">
     <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
         <div>
-            <p class="kora-builder-eyebrow mb-1">Новая сборка</p>
-            <h1 class="kora-builder-title mb-0">Конфигуратор</h1>
+            <p class="kora-builder-eyebrow mb-1">New build</p>
+            <h1 class="kora-builder-title mb-0">Configurator</h1>
         </div>
         <span class="kora-progress-count">@selectedCount / @totalCount</span>
     </div>
 
     <div class="progress kora-progress"
          role="progressbar"
-         aria-label="Прогресс сборки"
+         aria-label="Build progress"
          aria-valuemin="0"
          aria-valuemax="@totalCount"
          aria-valuenow="@selectedCount">
         <div class="progress-bar kora-progress-bar" style="width: @progressPercent%"></div>
     </div>
 
-    <p class="kora-progress-copy mb-0">Заполнено категорий: @selectedCount из @totalCount</p>
+    <p class="kora-progress-copy mb-0">Categories filled: @selectedCount of @totalCount</p>
 </div>

@@ -1,4 +1,4 @@
-//Связь между сборкой и продуктами, которые в ней используются
+// Join between a build and the products used in it
 namespace KoraPc.Web.Models;
 
 public class BuildItem

@@ -1,6 +1,6 @@
 @{
     Layout = "_LayoutBuilder";
-    ViewData["Title"] = "Конфигуратор";
+    ViewData["Title"] = "Configurator";
 
     var activeCategoryId = (int)(ViewData["CategoryId"] ?? 1);
     var selectedCount = (int)(ViewData["SelectedCount"] ?? 0);
@@ -19,13 +19,13 @@
         @if (selectedProducts.Count > 0)
         {
             <div class="kora-build-parts">
-                <p class="kora-build-parts-title">Ваша сборка</p>
+                <p class="kora-build-parts-title">Your build</p>
                 <ul class="kora-build-parts-list">
                     @foreach (var product in selectedProducts)
                     {
                         <li>
                             <span class="kora-build-parts-name">@product.Name</span>
-                            <span class="kora-build-parts-price">@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</span>
+                            <span class="kora-build-parts-price">@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("en-US")) $</span>
                         </li>
                     }
                 </ul>
@@ -33,14 +33,14 @@
         }
 
         <div class="kora-build-summary">
-            <span>Итого</span>
-            <strong>@totalPrice.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</strong>
+            <span>Total</span>
+            <strong>@totalPrice.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("en-US")) $</strong>
         </div>
 
         <form asp-controller="Builder" asp-action="Reset" method="post" class="kora-build-reset">
             @Html.AntiForgeryToken()
             <button type="submit" class="kora-reset-button" @(selectedCount == 0 ? "disabled" : null)>
-                Очистить сборку
+                Clear build
             </button>
         </form>
     </aside>
@@ -53,8 +53,8 @@
 
         <div class="kora-workspace-toolbar">
             <div>
-                <p class="kora-builder-eyebrow mb-1">Категория</p>
-                <h2 id="cpu-title" class="kora-workspace-title mb-0">Комплектующие</h2>
+                <p class="kora-builder-eyebrow mb-1">Category</p>
+                <h2 id="cpu-title" class="kora-workspace-title mb-0">Components</h2>
             </div>
         </div>
 

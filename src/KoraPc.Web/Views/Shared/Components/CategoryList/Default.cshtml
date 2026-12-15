@@ -5,7 +5,7 @@
     var selection = ViewData["Selection"] as IDictionary<int, int> ?? new Dictionary<int, int>();
 }
 
-<nav class="kora-category-nav" aria-label="Категории комплектующих">
+<nav class="kora-category-nav" aria-label="Component categories">
     @foreach (var category in Model)
     {
         var isActive = category.Id == activeCategoryId;
@@ -15,7 +15,7 @@
            href="/builder?categoryId=@category.Id">
             <span class="kora-category-index">@category.SortOrder.ToString("00")</span>
             <span class="kora-category-name">@category.Name</span>
-            <span class="kora-category-status@(isSelected ? " kora-category-status-selected" : "")">@(isSelected ? "Выбран" : "Не выбран")</span>
+            <span class="kora-category-status@(isSelected ? " kora-category-status-selected" : "")">@(isSelected ? "Selected" : "Not selected")</span>
         </a>
     }
 </nav>

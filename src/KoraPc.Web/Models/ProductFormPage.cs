@@ -6,23 +6,23 @@ public class ProductFormPage
 {
     public int? Id { get; set; }
 
-    [Required(ErrorMessage = "Выберите категорию")]
-    [Range(1, 10, ErrorMessage = "Категория должна быть от 1 до 10")]
+    [Required(ErrorMessage = "Select a category")]
+    [Range(1, 10, ErrorMessage = "Category must be between 1 and 10")]
     public int CategoryId { get; set; }
 
-    [Required(ErrorMessage = "Укажите название")]
-    [StringLength(120, MinimumLength = 2, ErrorMessage = "Название: от 2 до 120 символов")]
+    [Required(ErrorMessage = "Enter a name")]
+    [StringLength(120, MinimumLength = 2, ErrorMessage = "Name: 2 to 120 characters")]
     public string Name { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Укажите бренд")]
-    [StringLength(60, ErrorMessage = "Бренд не длиннее 60 символов")]
+    [Required(ErrorMessage = "Enter a brand")]
+    [StringLength(60, ErrorMessage = "Brand: max 60 characters")]
     public string Brand { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Добавьте описание")]
-    [StringLength(500, ErrorMessage = "Описание не длиннее 500 символов")]
+    [Required(ErrorMessage = "Add a description")]
+    [StringLength(500, ErrorMessage = "Description: max 500 characters")]
     public string Description { get; set; } = string.Empty;
 
-    [Range(1, 1_000_000, ErrorMessage = "Цена должна быть больше нуля")]
+    [Range(1, 1_000_000, ErrorMessage = "Price must be greater than zero")]
     public decimal Price { get; set; }
 
     public bool InStock { get; set; } = true;
@@ -39,13 +39,13 @@ public class ProductFormPage
     [StringLength(20)]
     public string? StorageType { get; set; }
 
-    [Range(1, 5000, ErrorMessage = "Мощность должна быть от 1 до 5000 Вт")]
+    [Range(1, 5000, ErrorMessage = "Wattage must be between 1 and 5000 W")]
     public int? Wattage { get; set; }
 
-    [Range(1, 5000, ErrorMessage = "Рекомендуемая мощность БП должна быть от 1 до 5000 Вт")]
+    [Range(1, 5000, ErrorMessage = "Recommended PSU wattage must be between 1 and 5000 W")]
     public int? RecommendedPsuWattage { get; set; }
 
-    [Range(1, 5000, ErrorMessage = "Потребление должно быть от 1 до 5000 Вт")]
+    [Range(1, 5000, ErrorMessage = "Power requirement must be between 1 and 5000 W")]
     public int? PowerRequirement { get; set; }
 
     public IFormFile? Photo { get; set; }

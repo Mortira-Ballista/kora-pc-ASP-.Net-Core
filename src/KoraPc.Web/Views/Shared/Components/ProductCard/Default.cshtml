@@ -28,22 +28,22 @@
                 <p class="kora-builder-card-spec">@product.Description</p>
 
                 <div class="kora-builder-card-footer">
-                    <strong>@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</strong>
+                    <strong>@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("en-US")) $</strong>
 
                     <div class="d-inline-flex align-items-center gap-2">
                         <form asp-controller="Cart" asp-action="Add" asp-route-productId="@product.Id" asp-route-categoryId="@product.CategoryId" method="post">
                             @Html.AntiForgeryToken()
                             <button type="submit" class="kora-cart-button" disabled="@(!product.InStock)">
-                                В корзину
+                                Add to cart
                             </button>
                         </form>
 
                         @if (isSelected)
                         {
-                            <span class="kora-selected-mark" aria-label="Выбрано">✓ Выбрано</span>
+                            <span class="kora-selected-mark" aria-label="Selected">✓ Selected</span>
                             <form asp-controller="Builder" asp-action="Remove" asp-route-categoryId="@product.CategoryId" method="post">
                                 @Html.AntiForgeryToken()
-                                <button type="submit" class="kora-remove-button">Снять</button>
+                                <button type="submit" class="kora-remove-button">Remove</button>
                             </form>
                         }
                         else
@@ -51,7 +51,7 @@
                             <form asp-controller="Builder" asp-action="Select" asp-route-productId="@product.Id" method="post">
                                 @Html.AntiForgeryToken()
                                 <button type="submit" class="kora-select-button" disabled="@(!product.InStock)">
-                                    Выбрать
+                                    Select
                                 </button>
                             </form>
                         }

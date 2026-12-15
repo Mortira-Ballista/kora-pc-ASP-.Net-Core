@@ -33,7 +33,7 @@ public class DatabaseSeeder
         }
 
 
-        var categories = catalogSeed.Categories//связь между CategorySeed и Categoty 
+        var categories = catalogSeed.Categories// map seed data to entities 
             .Select(c => new Category
             {
                 Id = c.Id,

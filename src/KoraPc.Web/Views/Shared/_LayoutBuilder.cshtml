@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,14 +14,14 @@
     <header class="kora-builder-header">
         <div class="container-fluid px-3 px-lg-4">
             <div class="d-flex align-items-center justify-content-between gap-3">
-                <a class="navbar-brand kora-brand mb-0" asp-controller="Home" asp-action="Index" aria-label="Kora PC, главная">
+                <a class="navbar-brand kora-brand mb-0" asp-controller="Home" asp-action="Index" aria-label="Kora PC, home">
                     <img class="kora-brand-image" src="~/images/landing/kora-mark.png" alt="" />
                     <span>Kora PC</span>
                 </a>
-                <nav class="d-flex align-items-center gap-3" aria-label="Навигация">
+                <nav class="d-flex align-items-center gap-3" aria-label="Navigation">
                     @await Component.InvokeAsync("CartSummary")
-                    <a class="kora-builder-back" asp-controller="Admin" asp-action="Index">Управление</a>
-                    <a class="kora-builder-back" asp-controller="Home" asp-action="Index">На главную</a>
+                    <a class="kora-builder-back" asp-controller="Admin" asp-action="Index">Admin</a>
+                    <a class="kora-builder-back" asp-controller="Home" asp-action="Index">Back to home</a>
                 </nav>
             </div>
         </div>

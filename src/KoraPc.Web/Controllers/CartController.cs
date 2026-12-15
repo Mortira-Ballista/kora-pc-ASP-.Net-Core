@@ -21,7 +21,7 @@ public class CartController : Controller
         var cart = LoadCart();
         var products = await LoadCartProductsAsync(cart);
 
-        ViewData["Title"] = "Корзина";
+        ViewData["Title"] = "Cart";
         ViewData["Cart"] = cart;
         ViewData["TotalPrice"] = products.Sum(product => product.Price * cart[product.Id]);
 
@@ -36,7 +36,7 @@ public class CartController : Controller
 
         if (product is null || !product.InStock)
         {
-            TempData["ErrorMessage"] = "Этот товар сейчас недоступен.";
+            TempData["ErrorMessage"] = "This product is currently unavailable.";
             return RedirectToAction(nameof(BuilderController.Index), "Builder", new { categoryId });
         }
 

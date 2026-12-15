@@ -17,9 +17,9 @@ namespace KoraPc.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(int? categoryId)//список товаров категории, если найдена (по id)
+        public async Task<IActionResult> Index(int? categoryId)// list of products in the category, if found by id
         {
-            var categories = await _koraRepository.GetCategoriesAsync();// получаем список категорий
+            var categories = await _koraRepository.GetCategoriesAsync();// load the categories list
 
             if (categories.Count == 0)
             {
@@ -39,7 +39,7 @@ namespace KoraPc.Web.Controllers
                 category = categories.FirstOrDefault(c => c.Id == categoryId);
                 if (category == null)
                 {
-                    return NotFound($"Категория с ID {categoryId} не найдена");
+                    return NotFound($"Category with ID {categoryId} not found");
                 }
             }
 
@@ -52,7 +52,7 @@ namespace KoraPc.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Search(string? query)//поиск товара
+        public async Task<IActionResult> Search(string? query) // search for products
         {
             ViewBag.SearchQuery = query;
 
@@ -75,10 +75,10 @@ namespace KoraPc.Web.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]//2. Защита от CSRF: Атрибут [ValidateAntiForgeryToken] обязателен для всех POST-запросов, изменяющих данные (в форме <form method="post"> токен подставляется автоматически через Tag Helpers).
+        [ValidateAntiForgeryToken]// 2. CSRF protection: [ValidateAntiForgeryToken] is required for every data-changing POST (forms get the token via Tag Helpers).
         public async Task<IActionResult> Create(ProductFormPage page)
         {
-            //Обрабатываем и валидируем фото (если оно было прикреплено)
+            // 1. Process and validate the uploaded photo (if any)
             (byte[] bytes, string contentType)? photoData = null;
 
             if (page.Photo != null && page.Photo.Length > 0)
@@ -86,18 +86,18 @@ namespace KoraPc.Web.Controllers
                 photoData = await ProcessPhotoAsync(page.Photo);
                 if (photoData == null)
                 {
-                    ModelState.AddModelError(nameof(page.Photo), "Допустимы только JPEG и PNG до 2 МБ.");
+                    ModelState.AddModelError(nameof(page.Photo), "Only JPEG and PNG files up to 2 MB are allowed.");
                 }
             }
             
-            if(!ModelState.IsValid)//валидация модели
+            if(!ModelState.IsValid)// model validation
             {
                 var categories = await _koraRepository.GetCategoriesAsync();
                 ViewBag.Categories = new SelectList(categories, "Id", "Name", page.CategoryId);
                 return View(page);
             }
 
-            //Маппинг в сущность Product
+            // map the form to a Product entity
             var product = new Product
             {
                 Name = page.Name,
@@ -117,7 +117,7 @@ namespace KoraPc.Web.Controllers
                 PhotoContentType = photoData?.contentType
             };
 
-            await _koraRepository.AddProductAsync(product);//сохранение в бд
+            await _koraRepository.AddProductAsync(product);// save to the database
             return RedirectToAction(nameof(Index), new { categoryId = product.CategoryId });
         }
 
@@ -147,21 +147,21 @@ namespace KoraPc.Web.Controllers
         {
             if (id <=0)
             {
-                return BadRequest("Некорректный id товара.");
+                return BadRequest("Invalid product id.");
             }
 
-            //Загрузка товара для последующего редактирования
+            // load the product for editing
             var product = await _koraRepository.GetProductAsync(id);
             if (product == null)
             {
-                return NotFound($"Товар с ID {id} не найден.");
+                return NotFound($"Product with ID {id} not found.");
             }
 
-            //Загрузка категорий 
+            // load categories
             var categories = await _koraRepository.GetCategoriesAsync();
             ViewBag.Categories = new SelectList(categories,"Id","Name",product.CategoryId);
 
-            //работа с фото
+            // photo handling
             if (product.PhotoBytes != null && product.PhotoBytes.Length > 0)
             {
                 var contentType = string.IsNullOrWhiteSpace(product.PhotoContentType) 
@@ -171,7 +171,7 @@ namespace KoraPc.Web.Controllers
                 string base64Data = Convert.ToBase64String(product.PhotoBytes);
                 ViewBag.ImageDataUrl = $"data:{contentType};base64,{base64Data}";
             }
-            //Заполняем ViewModel текущими данными товара
+            // fill the view model with current product data
             var page = new ProductFormPage
             {
                 Id = product.Id,
@@ -200,31 +200,31 @@ public async Task<IActionResult> Edit(ProductFormPage page)
 {
     if (page.Id is not int productId || productId <= 0)
     {
-        return BadRequest("Некорректный ID товара.");
+        return BadRequest("Invalid product ID.");
     }
 
-    // 1. Загружаем текущий товар из БД (он нужен и для обновления, и чтобы достать старое фото при ошибке валидации)
+    // 1. Load the current product (needed for update and to restore the old photo on validation errors)
     var product = await _koraRepository.GetProductAsync(productId);
     if (product == null)
     {
-        return NotFound($"Товар с ID {productId} не найден.");
+        return NotFound($"Product with ID {productId} not found.");
     }
 
-    // 2. Валидируем новое фото, если оно было прикреплено
+    // 2. Validate the new photo, if any
     (byte[] bytes, string contentType)? newPhotoData = null;
     if (page.Photo != null && page.Photo.Length > 0)
     {
         newPhotoData = await ProcessPhotoAsync(page.Photo);
     }
 
-    // 3. Проверяем валидацию модели (включая возможные ошибки от ProcessPhotoAsync)
+    // 3. Validate the model (including errors from ProcessPhotoAsync)
     if (!ModelState.IsValid)
     {
-        // Восстанавливаем список категорий
+        // restore the categories list
         var categories = await _koraRepository.GetCategoriesAsync();
         ViewBag.Categories = new SelectList(categories, "Id", "Name", page.CategoryId);
 
-        // Восстанавливаем превью текущего фото, чтобы оно не пропало с формы при ошибке
+        // restore the current photo preview so it is not lost on validation errors
         if (product.PhotoBytes != null && product.PhotoBytes.Length > 0)
         {
             var contentType = string.IsNullOrWhiteSpace(product.PhotoContentType) 
@@ -238,7 +238,7 @@ public async Task<IActionResult> Edit(ProductFormPage page)
         return View(page);
     }
 
-    // 4. Обновляем поля сущности
+    // 4. Update the entity fields
     product.Name = page.Name;
     product.Brand = page.Brand;
     product.Description = page.Description;
@@ -252,14 +252,14 @@ public async Task<IActionResult> Edit(ProductFormPage page)
     product.Wattage = page.Wattage;
     product.RecommendedPsuWattage = page.RecommendedPsuWattage;
     product.PowerRequirement = page.PowerRequirement;
-    // Обновляем фото ТОЛЬКО если был загружен новый файл; иначе старое фото остается без изменений
+    // Update the photo ONLY if a new file was uploaded; otherwise keep the old one
     if (newPhotoData != null)
     {
         product.PhotoBytes = newPhotoData.Value.bytes;
         product.PhotoContentType = newPhotoData.Value.contentType;
     }
 
-    // 5. Сохраняем изменения в PostgreSQL через ваш репозиторий
+    // 5. Save changes to PostgreSQL via the repository
     await _koraRepository.UpdateProductAsync(product);
 
     return RedirectToAction(nameof(Index), new { categoryId = product.CategoryId });
@@ -274,28 +274,28 @@ public async Task<IActionResult> Delete(int id)
 {
     if (id <= 0)
     {
-        return BadRequest("Некорректный ID товара.");
+        return BadRequest("Invalid product ID.");
     }
 
-    // 1. Загружаем товар, так как DeleteProductAsync принимает сущность Product
+    // 1. Load the product, since DeleteProductAsync takes a Product entity
     var product = await _koraRepository.GetProductAsync(id);
     if (product == null)
     {
-        return NotFound($"Товар с ID {id} не найден.");
+        return NotFound($"Product with ID {id} not found.");
     }
 
-    // Запоминаем ID категории до удаления, чтобы вернуть пользователя в нужный раздел
+    // Remember the category ID before deletion to return to the right section
     int categoryId = product.CategoryId;
 
-    // 2. Удаляем товар через репозиторий
+    // 2. Delete the product via the repository
     bool isDeleted = await _koraRepository.DeleteProductAsync(product);
     if (!isDeleted)
     {
-        // На случай, если удаление не удалось (например, ошибка БД или конкурентный доступ)
-        TempData["ErrorMessage"] = "Не удалось удалить товар.";
+        // In case deletion fails (e.g. DB error or concurrent access)
+        TempData["ErrorMessage"] = "Failed to delete the product.";
     }
 
-    // 3. Возвращаем на список товаров той же категории
+    // 3. Redirect back to the product list of the same category
     return RedirectToAction(nameof(Index), new { categoryId });
 }
 

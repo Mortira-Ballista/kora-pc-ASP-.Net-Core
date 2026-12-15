@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,13 +14,13 @@
     <header class="kora-admin-header">
         <div class="container-fluid px-3 px-lg-4">
             <div class="d-flex align-items-center justify-content-between gap-3">
-                <a class="navbar-brand kora-brand mb-0" asp-controller="Home" asp-action="Index" aria-label="Kora PC, главная">
+                <a class="navbar-brand kora-brand mb-0" asp-controller="Home" asp-action="Index" aria-label="Kora PC, home">
                     <img class="kora-brand-image" src="~/images/landing/kora-mark.png" alt="" />
                     <span>Kora PC</span>
                 </a>
-                <nav class="d-flex align-items-center gap-3" aria-label="Навигация панели">
-                    <a class="kora-admin-back" asp-controller="Builder" asp-action="Index">Конфигуратор</a>
-                    <a class="kora-admin-back" asp-controller="Home" asp-action="Index">На главную</a>
+                <nav class="d-flex align-items-center gap-3" aria-label="Admin navigation">
+                    <a class="kora-admin-back" asp-controller="Builder" asp-action="Index">Configurator</a>
+                    <a class="kora-admin-back" asp-controller="Home" asp-action="Index">Back to home</a>
                 </nav>
             </div>
         </div>
@@ -32,7 +32,7 @@
 
     <footer class="kora-admin-footer">
         <div class="container-fluid px-3 px-lg-4">
-            <span>Kora PC · Управление каталогом</span>
+            <span>Kora PC · Catalog management</span>
         </div>
     </footer>
 

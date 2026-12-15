@@ -18,7 +18,7 @@
     <div class="row g-4">
         <div class="col-lg-8">
             <div class="kora-admin-card">
-                <h2 class="kora-admin-card-title">Основное</h2>
+                <h2 class="kora-admin-card-title">General</h2>
 
                 <div class="row g-3">
                     <div class="col-md-6">
@@ -56,8 +56,8 @@
             </div>
 
             <div class="kora-admin-card">
-                <h2 class="kora-admin-card-title">Характеристики</h2>
-                <p class="kora-admin-card-note mb-4">Необязательно: заполняйте по типу комплектующего.</p>
+                <h2 class="kora-admin-card-title">Specifications</h2>
+                <p class="kora-admin-card-note mb-4">Optional: fill in per component type.</p>
 
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -101,10 +101,10 @@
 
         <div class="col-lg-4">
             <div class="kora-admin-card">
-                <h2 class="kora-admin-card-title">Фотография</h2>
-                <p class="kora-admin-card-note mb-3">JPEG или PNG, до 2 МБ.</p>
+                <h2 class="kora-admin-card-title">Photo</h2>
+                <p class="kora-admin-card-note mb-3">JPEG or PNG, up to 2 MB.</p>
 
-                <label asp-for="Photo" class="form-label">Файл изображения</label>
+                <label asp-for="Photo" class="form-label">Image file</label>
                 <input asp-for="Photo" class="form-control" type="file"
                        accept="image/jpeg,image/png" />
                 <span asp-validation-for="Photo" class="text-danger small"></span>
@@ -112,12 +112,12 @@
                 <div class="kora-admin-preview">
                     @if (imageDataUrl is not null)
                     {
-                        <img class="kora-admin-preview-image" src="@imageDataUrl" alt="Текущее фото товара" />
-                        <p class="kora-admin-preview-caption mb-0">Текущее фото. Загрузите новый файл, чтобы заменить его.</p>
+                        <img class="kora-admin-preview-image" src="@imageDataUrl" alt="Current product photo" />
+                        <p class="kora-admin-preview-caption mb-0">Current photo. Upload a new file to replace it.</p>
                     }
                     else
                     {
-                        <p class="kora-admin-preview-caption mb-0">Превью появится после сохранения товара.</p>
+                        <p class="kora-admin-preview-caption mb-0">The preview will appear after the product is saved.</p>
                     }
                 </div>
             </div>
@@ -125,7 +125,7 @@
     </div>
 
     <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
-        <button type="submit" class="btn kora-admin-submit">@(isEdit ? "Сохранить изменения" : "Добавить товар")</button>
-        <a class="btn kora-admin-cancel" asp-action="Index">Отмена</a>
+        <button type="submit" class="btn kora-admin-submit">@(isEdit ? "Save changes" : "Add product")</button>
+        <a class="btn kora-admin-cancel" asp-action="Index">Cancel</a>
     </div>
 </form>

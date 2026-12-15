@@ -2,7 +2,7 @@
 
 @{
     Layout = "_Layout";
-    ViewData["Title"] = "Корзина";
+    ViewData["Title"] = "Cart";
 
     var cart = ViewData["Cart"] as Dictionary<int, int> ?? new Dictionary<int, int>();
     var totalPrice = (decimal)(ViewData["TotalPrice"] ?? 0m);
@@ -12,14 +12,14 @@
     <div class="container py-5">
         <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
             <div>
-                <p class="kora-section-eyebrow">Покупка комплектующих</p>
-                <h1 id="cart-title" class="kora-section-title mb-0">Корзина</h1>
+                <p class="kora-section-eyebrow">Buying components</p>
+                <h1 id="cart-title" class="kora-section-title mb-0">Cart</h1>
             </div>
             @if (Model.Count > 0)
             {
                 <form asp-controller="Cart" asp-action="Clear" method="post">
                     @Html.AntiForgeryToken()
-                    <button type="submit" class="btn kora-cart-clear">Очистить корзину</button>
+                    <button type="submit" class="btn kora-cart-clear">Clear cart</button>
                 </form>
             }
         </div>
@@ -27,9 +27,9 @@
         @if (Model.Count == 0)
         {
             <div class="kora-cart-empty">
-                <p class="kora-cart-empty-title mb-2">Корзина пуста</p>
-                <p class="mb-4">Добавьте комплектующие из конфигуратора.</p>
-                <a class="btn kora-primary-cta" href="/builder">К конфигуратору</a>
+                <p class="kora-cart-empty-title mb-2">Your cart is empty</p>
+                <p class="mb-4">Add components from the configurator.</p>
+                <a class="btn kora-primary-cta" href="/builder">Open configurator</a>
             </div>
         }
         else
@@ -55,16 +55,16 @@
                             <div class="kora-cart-product-name">@product.Name</div>
                             <div class="kora-cart-product-brand">@product.Brand</div>
                             <div class="kora-cart-item-meta">
-                                <span>@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</span>
+                                <span>@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("en-US")) $</span>
                                 <span class="kora-cart-item-qty">× @quantity</span>
                             </div>
                         </div>
 
                         <div class="kora-cart-item-side">
-                            <strong class="kora-cart-price">@lineTotal.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</strong>
+                            <strong class="kora-cart-price">@lineTotal.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("en-US")) $</strong>
                             <form asp-controller="Cart" asp-action="Remove" asp-route-productId="@product.Id" method="post">
                                 @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-sm kora-cart-remove">Убрать</button>
+                                <button type="submit" class="btn btn-sm kora-cart-remove">Remove</button>
                             </form>
                         </div>
                     </article>
@@ -72,8 +72,8 @@
             </div>
 
             <div class="kora-cart-total">
-                <span>Итого</span>
-                <strong>@totalPrice.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</strong>
+                <span>Total</span>
+                <strong>@totalPrice.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("en-US")) $</strong>
             </div>
         }
     </div>

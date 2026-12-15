@@ -3,11 +3,11 @@
 <table class="table align-middle kora-admin-table mb-0">
     <thead>
         <tr>
-            <th scope="col" class="kora-admin-th-photo">Фото</th>
-            <th scope="col">Товар</th>
-            <th scope="col">Цена</th>
-            <th scope="col">Наличие</th>
-            <th scope="col" class="text-end">Действия</th>
+            <th scope="col" class="kora-admin-th-photo">Photo</th>
+            <th scope="col">Product</th>
+            <th scope="col">Price</th>
+            <th scope="col">Stock</th>
+            <th scope="col" class="text-end">Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -29,25 +29,25 @@
                     <div class="kora-admin-product-name">@product.Name</div>
                     <div class="kora-admin-product-brand">@product.Brand</div>
                 </td>
-                <td class="kora-admin-price">@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) ₽</td>
+                <td class="kora-admin-price">@product.Price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("en-US")) $</td>
                 <td>
                     @if (product.InStock)
                     {
-                        <span class="badge kora-admin-badge-stock">В наличии</span>
+                        <span class="badge kora-admin-badge-stock">In stock</span>
                     }
                     else
                     {
-                        <span class="badge kora-admin-badge-out">Нет в наличии</span>
+                        <span class="badge kora-admin-badge-out">Out of stock</span>
                     }
                 </td>
                 <td class="text-end">
                     <div class="d-inline-flex gap-2">
-                        <a class="btn btn-sm kora-admin-action" asp-action="Edit" asp-route-id="@product.Id">Изменить</a>
+                        <a class="btn btn-sm kora-admin-action" asp-action="Edit" asp-route-id="@product.Id">Edit</a>
                         <form asp-action="Delete" asp-route-id="@product.Id" method="post" class="d-inline">
                             @Html.AntiForgeryToken()
                             <button type="submit" class="btn btn-sm kora-admin-action kora-admin-action-danger"
-                                    onclick="return confirm('Удалить «@product.Name»?');">
-                                Удалить
+                                    onclick="return confirm('Delete @product.Name?');">
+                                Delete
                             </button>
                         </form>
                     </div>

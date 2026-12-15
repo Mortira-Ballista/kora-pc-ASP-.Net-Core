@@ -21,7 +21,7 @@ public class BuilderController : Controller
         var selection = LoadSelection();
         var selectedProducts = await LoadSelectedProductsAsync(selection);
 
-        ViewData["Title"] = "Конфигуратор";
+        ViewData["Title"] = "Configurator";
         ViewData["CategoryId"] = categoryId;
         ViewData["SelectedCount"] = selectedProducts.Count;
         ViewData["TotalPrice"] = selectedProducts.Sum(product => product.Price);
@@ -38,7 +38,7 @@ public class BuilderController : Controller
 
         if (product is null || !product.InStock)
         {
-            TempData["ErrorMessage"] = "Этот товар сейчас недоступен.";
+            TempData["ErrorMessage"] = "This product is currently unavailable.";
             return RedirectToAction(nameof(Index), new { categoryId = product?.CategoryId ?? 1 });
         }
 

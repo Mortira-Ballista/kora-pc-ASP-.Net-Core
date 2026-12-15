@@ -2,37 +2,37 @@
 
 @{
     Layout = "_LayoutAdmin";
-    ViewData["Title"] = "Поиск по каталогу";
+    ViewData["Title"] = "Catalog search";
 
     var searchQuery = ViewBag.SearchQuery as string;
 }
 
 <div class="kora-admin-shell kora-admin-shell-single">
-    <section class="kora-admin-content" aria-label="Результаты поиска">
+    <section class="kora-admin-content" aria-label="Search results">
         <div class="kora-admin-toolbar">
             <div class="kora-admin-toolbar-heading">
-                <p class="kora-admin-eyebrow mb-1">Поиск</p>
-                <h1 class="kora-admin-title mb-0">Результаты</h1>
+                <p class="kora-admin-eyebrow mb-1">Search</p>
+                <h1 class="kora-admin-title mb-0">Results</h1>
             </div>
 
             <form asp-action="Search" method="get" class="kora-admin-search" role="search">
-                <label class="visually-hidden" for="admin-search-input">Поиск по каталогу</label>
+                <label class="visually-hidden" for="admin-search-input">Search the catalog</label>
                 <input id="admin-search-input" class="form-control" type="search" name="query"
-                       value="@searchQuery" placeholder="Название, бренд или описание" />
-                <button class="btn kora-admin-search-button" type="submit">Найти</button>
+                       value="@searchQuery" placeholder="Name, brand or description" />
+                <button class="btn kora-admin-search-button" type="submit">Search</button>
             </form>
 
-            <a class="btn kora-admin-add" asp-action="Index">К каталогу</a>
+            <a class="btn kora-admin-add" asp-action="Index">Back to catalog</a>
         </div>
 
         <p class="kora-admin-result-note">
             @if (!string.IsNullOrWhiteSpace(searchQuery))
             {
-                <span>По запросу «@searchQuery» найдено: @Model.Count</span>
+                <span>Results for "@searchQuery": @Model.Count</span>
             }
             else
             {
-                <span>Показаны все товары: @Model.Count</span>
+                <span>Showing all products: @Model.Count</span>
             }
         </p>
 
@@ -40,7 +40,7 @@
             @if (Model.Count == 0)
             {
                 <div class="kora-admin-empty">
-                    <p class="mb-0">Ничего не найдено. Попробуйте изменить запрос.</p>
+                    <p class="mb-0">Nothing found. Try a different query.</p>
                 </div>
             }
             else
